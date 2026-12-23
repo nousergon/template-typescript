@@ -4,14 +4,14 @@ The starting point for a new TypeScript repository: strict types, one check comm
 
 ## Start a repository from it
 
-GitHub copies a template's files but none of its settings, so this command sets them. Fill in the name, description and topics in the last line. Run it again to repair the settings of a repository made this way.
+GitHub copies a template's files but none of its settings, so this command sets them. Fill in the name, description and topics in the last line. For another language, change the template name there too, such as [template-rust](https://github.com/nousergon/template-rust). Run it again to repair the settings of a repository made this way.
 
 ```
 ( set -euo pipefail
-setup() { N=$1 D=$2 T=$3
+setup() { F=$1 N=$2 D=$3 T=$4
 R="repos/nousergon/$N"
 label() { gh label create "$1" -R "nousergon/$N" --color "$2" --description "$3" --force; }
-gh api "$R" >/dev/null 2>&1 || gh repo create "nousergon/$N" --public --template nousergon/template-typescript
+gh api "$R" >/dev/null 2>&1 || gh repo create "nousergon/$N" --public --template "nousergon/$F"
 gh api --silent -X PATCH "$R" -f description="$D" -F has_wiki=false -F has_projects=false -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false
 echo "{\"names\":$T}" | gh api --silent -X PUT "$R/topics" --input -
 gh api --silent -X PUT "$R/vulnerability-alerts"
@@ -26,7 +26,7 @@ O=orgs/nousergon/rulesets/$(gh api orgs/nousergon/rulesets --jq '.[] | select(.n
 C=$(gh api "$O" --jq "{conditions: (.conditions | if .repository_name then .repository_name.include |= (. + [\"$N\"] | unique) elif .repository_id then .repository_id.repository_ids |= (. + [$I] | unique) else error(\"unknown repository list\") end)}")
 echo "$C" | gh api --silent -X PUT "$O" --input -
 echo "$N is ready"; }
-setup NAME 'What it does, in one sentence' '["typescript","TOPIC"]' )
+setup template-typescript NAME 'What it does, in one sentence' '["typescript","TOPIC"]' )
 ```
 
 Then put its name in `package.json` and run `npm install`, and replace this file, `ARCHITECTURE.md`, `src/main.ts` and its test.
