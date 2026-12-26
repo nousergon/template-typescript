@@ -1,0 +1,3 @@
+service: example
+secrets:
+  - /example/service/API_TOKEN
