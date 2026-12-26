@@ -11,7 +11,7 @@ GitHub copies a template's files but none of its settings, so this command sets 
 setup() { F=$1 N=$2 D=$3 T=$4
 R="repos/nousergon/$N"
 label() { gh label create "$1" -R "nousergon/$N" --color "$2" --description "$3" --force; }
-gh api "$R" >/dev/null 2>&1 || gh repo create "nousergon/$N" --public --template "nousergon/$F"
+gh api "$R" >/dev/null 2>&1 || gh api --silent -X POST "repos/nousergon/$F/generate" -f owner=nousergon -f name="$N" -F private=false
 gh api --silent -X PATCH "$R" -f description="$D" -F has_wiki=false -F has_projects=false -F allow_auto_merge=true -F delete_branch_on_merge=true -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false
 echo "{\"names\":$T}" | gh api --silent -X PUT "$R/topics" --input -
 gh api --silent -X PUT "$R/vulnerability-alerts"
