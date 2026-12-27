@@ -42,7 +42,7 @@ Then put its name in `package.json` and run `npm install`, and replace this file
 
 ## Use
 
-Needs Node 26. Node runs the TypeScript files as they are, so there is no build step.
+Needs Node 26; `package.json` says which versions fit. Node runs the TypeScript files as they are, so there is no build step.
 
 | Command         | What it does                                             |
 | --------------- | -------------------------------------------------------- |
@@ -54,3 +54,4 @@ Needs Node 26. Node runs the TypeScript files as they are, so there is no build 
 ## What is not here
 
 - Release and deployment files are added when a program needs them.
+Probe: a line that only the merge commit adds.
