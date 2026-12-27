@@ -15,5 +15,6 @@ test('the started program logs every line as JSON with one run id, and exits 0',
     lines.map(({ event }) => event),
     ['hello', 'done'],
   );
+  assert.match(lines[0]?.run ?? '', /^[0-9a-f-]{36}$/);
   assert.equal(new Set(lines.map(({ run }) => run)).size, 1);
 });
