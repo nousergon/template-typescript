@@ -30,9 +30,8 @@ jobs:
           node-version-file: package.json
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run check
+      - run: node --run check # the same script; Node starts it without npm's own output around a failure
       - name: No secrets or deployment facts
-        continue-on-error: true
         uses: nousergon/nousergon-lib/.github/actions/gitleaks@0884e7f46bcac2711cc19d46408292a82faeb8f2
         with:
           # The lines a pull request adds must hold nothing private (public repository).
